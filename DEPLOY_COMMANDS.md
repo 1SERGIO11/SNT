@@ -5,20 +5,20 @@
 ### Через Supabase CLI
 
 ```bash
-# 1. Убедитесь, что Supabase CLI установлен
-supabase --version
+# 1. Убедитесь, что Supabase CLI доступен (через npx или установленный бинарник)
+npx supabase --version
 
 # 2. Войдите в Supabase (если еще не вошли)
-supabase login
+npx supabase login
 
 # 3. Свяжите проект (если еще не связан)
-supabase link --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase link --project-ref wyueeiwxxnrjldlbsxhp
 
 # 4. Разверните функцию
-supabase functions deploy make-server-6765bfa0
+npx supabase functions deploy make-server-6765bfa0
 
 # 5. Проверьте логи
-supabase functions logs make-server-6765bfa0 --follow
+npx supabase functions logs make-server-6765bfa0 --follow
 ```
 
 ### Установка Supabase CLI (если не установлен)
@@ -28,15 +28,16 @@ supabase functions logs make-server-6765bfa0 --follow
 brew install supabase/tap/supabase
 ```
 
-**Windows (через npm):**
-```bash
-npm install -g supabase
-```
-
-**Через Scoop (Windows):**
+**Windows (через Scoop):**
 ```bash
 scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
 scoop install supabase
+```
+
+**Через npm (локально в проекте):**
+```bash
+npm install -D supabase
+# далее используйте npx supabase <команда>
 ```
 
 ## Проверка развертывания
@@ -63,10 +64,10 @@ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJz
 **Через CLI:**
 ```bash
 # Просмотр последних логов
-supabase functions logs make-server-6765bfa0
+npx supabase functions logs make-server-6765bfa0
 
 # Просмотр в реальном времени
-supabase functions logs make-server-6765bfa0 --follow
+npx supabase functions logs make-server-6765bfa0 --follow
 ```
 
 **Через Dashboard:**
@@ -79,17 +80,17 @@ https://supabase.com/dashboard/project/wyueeiwxxnrjldlbsxhp/logs/edge-functions
 ### Информация о функции
 ```bash
 # Список всех функций
-supabase functions list
+npx supabase functions list
 
 # Получить детали конкретной функции
-supabase functions inspect make-server-6765bfa0
+npx supabase functions inspect make-server-6765bfa0
 ```
 
 ### Локальная разработка
 ```bash
 # Запустить функцию локально
-supabase start
-supabase functions serve make-server-6765bfa0
+npx supabase start
+npx supabase functions serve make-server-6765bfa0
 
 # Тестировать локально
 curl -H "Authorization: Bearer YOUR_ANON_KEY" \
@@ -99,10 +100,10 @@ curl -H "Authorization: Bearer YOUR_ANON_KEY" \
 ### Переменные окружения
 ```bash
 # Установить секреты для функции
-supabase secrets set CUSTOM_SECRET=value --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase secrets set CUSTOM_SECRET=value --project-ref wyueeiwxxnrjldlbsxhp
 
 # Посмотреть список секретов
-supabase secrets list --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase secrets list --project-ref wyueeiwxxnrjldlbsxhp
 ```
 
 ## Устранение проблем
@@ -110,13 +111,13 @@ supabase secrets list --project-ref wyueeiwxxnrjldlbsxhp
 ### Функция не развертывается
 ```bash
 # Проверьте статус проекта
-supabase projects list
+npx supabase projects list
 
 # Убедитесь, что проект связан
-supabase projects api-keys --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase projects api-keys --project-ref wyueeiwxxnrjldlbsxhp
 
 # Попробуйте пересвязать проект
-supabase link --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase link --project-ref wyueeiwxxnrjldlbsxhp
 ```
 
 ### Ошибки при развертывании

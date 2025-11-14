@@ -6,6 +6,23 @@
 
 Суть в том, что Supabase Edge Functions требуют авторизационный заголовок для **всех** запросов. Когда вы открываете URL напрямую в браузере, заголовок не отправляется автоматически, поэтому вы видите ошибку 401.
 
+## 🚀 Локальный запуск
+
+1. Установите Node.js **18.18+** (рекомендуется последняя LTS 20.x).
+2. Склонируйте репозиторий и откройте его в VS Code или другом редакторе.
+3. Установите зависимости:
+   ```bash
+   npm install
+   ```
+4. Заполните файл `src/utils/supabase/info.tsx` значениями вашего проекта Supabase (anon key и project ref).
+5. Запустите дев-сервер Vite:
+   ```bash
+   npm run dev
+   ```
+6. Откройте браузер на [http://localhost:5173](http://localhost:5173) и авторизуйтесь через встроенную форму.
+
+> 💡 Если нужно запустить Supabase Edge Function локально, поставьте CLI одной из команд ниже и используйте `npx supabase functions serve ...` (см. раздел «Если нужно развернуть Edge Function»).
+
 ## ✅ Как правильно проверить, что всё работает
 
 ### Способ 1: Через приложение (самый простой)
@@ -43,20 +60,24 @@ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJz
 
 ### Через CLI (для продвинутых):
 
-```bash
-# Установите CLI
-npm install -g supabase
+1. Установите Supabase CLI удобным способом:
+   - **Windows (Scoop):**
+     ```powershell
+     scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
+     scoop install supabase
+     ```
+   - **macOS (Homebrew):**
+     ```bash
+     brew install supabase/tap/supabase
+     ```
+   - **Альтернатива:** добавить CLI в dev-зависимости проекта (`npm i -D supabase`) и вызывать через `npx`.
 
-# Войдите
-supabase login
-
-# Свяжите проект
-supabase link --project-ref wyueeiwxxnrjldlbsxhp
-
-# Разверните функцию
-cd /path/to/your/project
-supabase functions deploy make-server-6765bfa0
-```
+2. Авторизуйтесь и разверните функцию:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref wyueeiwxxnrjldlbsxhp
+   npx supabase functions deploy make-server-6765bfa0
+   ```
 
 ## 📝 Тестирование функционала
 

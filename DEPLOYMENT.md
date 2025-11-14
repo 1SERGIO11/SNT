@@ -44,14 +44,16 @@ curl -H "Authorization: Bearer YOUR_ANON_KEY" \
 Если у вас есть исходные файлы локально:
 
 ```bash
-# Установите Supabase CLI
-npm install -g supabase
+# Установите Supabase CLI (любой способ):
+#   macOS: brew install supabase/tap/supabase
+#   Windows: scoop bucket add supabase https://github.com/supabase/scoop-bucket.git && scoop install supabase
+#   Альтернатива: npm install -D supabase  (запускать через npx)
 
 # Войдите в аккаунт
-supabase login
+npx supabase login
 
 # Свяжите проект
-supabase link --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase link --project-ref wyueeiwxxnrjldlbsxhp
 
 # Убедитесь, что структура папок правильная:
 # supabase/
@@ -61,7 +63,7 @@ supabase link --project-ref wyueeiwxxnrjldlbsxhp
 #       kv_store.ts (переименуйте kv_store.tsx в kv_store.ts)
 
 # Разверните функцию
-supabase functions deploy make-server-6765bfa0
+npx supabase functions deploy make-server-6765bfa0
 ```
 
 **ВАЖНО**: При развертывании через CLI файлы должны иметь расширение `.ts`, а не `.tsx`.
