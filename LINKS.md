@@ -97,7 +97,11 @@ x-user-token: <access_token>
 ### CLI:
 ```bash
 # Установка Supabase CLI
-npm install -g supabase
+npm install -D supabase
+# или установите бинарник через brew/scoop, затем используйте команду supabase напрямую
+
+# Если CLI установлен локально, запускайте команды через npx:
+npx supabase --help
 
 # Документация CLI
 # https://supabase.com/docs/guides/cli

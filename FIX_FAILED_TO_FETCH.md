@@ -31,18 +31,20 @@
 #### Вариант 2: Через CLI (для продвинутых)
 
 ```bash
-# 1. Установите Supabase CLI
-npm install -g supabase
+# 1. Установите Supabase CLI (любой способ)
+#    macOS: brew install supabase/tap/supabase
+#    Windows: scoop bucket add supabase https://github.com/supabase/scoop-bucket.git && scoop install supabase
+#    npm: npm install -D supabase   # запускать через npx
 
 # 2. Войдите в аккаунт
-supabase login
+npx supabase login
 
 # 3. Свяжите проект
-supabase link --project-ref wyueeiwxxnrjldlbsxhp
+npx supabase link --project-ref wyueeiwxxnrjldlbsxhp
 
 # 4. Разверните функцию
 # ВАЖНО: переименуйте .tsx файлы в .ts перед развертыванием!
-supabase functions deploy make-server-6765bfa0
+npx supabase functions deploy make-server-6765bfa0
 
 # 5. Проверьте
 curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5dWVlaXd4eG5yamxkbGJzeGhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzNTAwMzMsImV4cCI6MjA3NzkyNjAzM30.pdaBJ9ZqkbOvgLjkBfvS_h4qDwVrqBzO8y2E9rtzeFg" \

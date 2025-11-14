@@ -15,23 +15,25 @@
 
 ## 🚀 Быстрый старт
 
-### ⚡ Самое важное:
+1. Установите Node.js **18.18+**.
+2. Склонируйте репозиторий и установите зависимости:
+   ```bash
+   npm install
+   ```
+3. Обновите `src/utils/supabase/info.tsx`, указав свои `projectId` и `anonKey` Supabase.
+4. Запустите локальный сервер разработки:
+   ```bash
+   npm run dev
+   ```
+5. Откройте [http://localhost:5173](http://localhost:5173) и войдите через встроенную форму.
+6. Для проверки бэкенда перейдите на вкладку **«Диагностика»** и нажмите **«Тест всех»**.
 
-**Если видите ошибку 401 в браузере - НЕ ПАНИКУЙТЕ!** Это нормально. ✅
+> Если Edge Function ещё не развёрнута, воспользуйтесь инструкциями в [QUICKSTART.md](./QUICKSTART.md) или [DEPLOYMENT.md](./DEPLOYMENT.md) и установите Supabase CLI через `scoop`, `brew` либо добавьте его в dev-зависимости (`npm i -D supabase`) с запуском команд через `npx supabase ...`.
 
-Правильная проверка:
-1. **Откройте приложение**
-2. **Перейдите на вкладку "Диагностика"**
-3. **Нажмите "Тест всех"**
-4. **Смотрите результаты:**
-   - 🟢 Всё зелёное = работает отлично
-   - 🔴 Что-то красное = читайте сообщение об ошибке
-
-### 🔧 Если что-то не работает:
+### 🔧 Быстрая проверка Supabase функции
 
 ```bash
-# Быстрая проверка через терминал:
-curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5dWVlaXd4eG5yamxkbGJzeGhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzNTAwMzMsImV4cCI6MjA3NzkyNjAzM30.pdaBJ9ZqkbOvgLjkBfvS_h4qDwVrqBzO8y2E9rtzeFg" \
+curl -H "Authorization: Bearer <ваш_anon_key>" \
   https://wyueeiwxxnrjldlbsxhp.supabase.co/functions/v1/make-server-6765bfa0/health
 
 # Ожидаемый ответ: {"status":"ok"}
@@ -56,26 +58,21 @@ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJz
 ## 📁 Структура проекта
 
 ```
-├── App.tsx                      # Главный компонент
-├── components/
-│   ├── NewsSection.tsx          # Раздел новостей
-│   ├── AnnouncementsSection.tsx # Раздел объявлений
-│   ├── MessengerSection.tsx     # Мессенджер с авторизацией
-│   ├── AuthForm.tsx             # Форма входа/регистрации
-│   ├── ServerHealthCheck.tsx    # Диагностика сервера
-│   └── ui/                      # UI компоненты shadcn
-├── contexts/
-│   └── AuthContext.tsx          # Контекст авторизации
+├── index.html                   # Точка входа Vite
+├── package.json                 # Скрипты и зависимости
+├── src/
+│   ├── App.tsx                  # Главный компонент
+│   ├── main.tsx                 # Вход в React-приложение
+│   ├── components/              # Разделы интерфейса и shadcn/ui
+│   ├── contexts/                # Контексты авторизации и темы
+│   ├── styles/                  # Tailwind и глобальные стили
+│   └── utils/                   # Клиент Supabase и утилиты
 ├── supabase/
 │   └── functions/server/
 │       ├── index.tsx            # Edge Function сервер
 │       └── kv_store.tsx         # Утилиты для работы с KV Store
-├── utils/
-│   └── supabase/
-│       ├── client.tsx           # Supabase клиент
-│       └── info.tsx             # Конфигурац��я проекта
-├── QUICKSTART.md                # Быстрый старт
-├── DEPLOYMENT.md                # Инструкции по развертыванию
+├── tailwind.config.ts           # Конфигурация Tailwind
+├── tsconfig.json                # Настройки TypeScript
 └── README.md                    # Этот файл
 ```
 
